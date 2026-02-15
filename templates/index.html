@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Why You're Amazing, Maya</title>
+    <style>
+        body {
+            text-align: center;
+            padding-top: 50px;
+            background-color: #ffe6f0;
+            font-family: Arial;
+            overflow: hidden;
+        }
+        h1 { color: #ff4d88; }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 12px;
+            border: none;
+            background-color: #ff4d88;
+            color: white;
+            cursor: pointer;
+        }
+        .reason {
+            margin-top: 30px;
+            font-size: 24px;
+            color: #333;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 18px;
+            color: #ff4d88;
+        }
+        .photo img {
+            max-width: 80%;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-top: 30px;
+        }
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff4d88;
+            animation: float 4s linear infinite;
+            user-select: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); opacity: 1; }
+            100% { transform: translateY(-400px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Why You're Amazing, {{ name }} ❤️</h1>
+
+    <form method="get">
+        <button type="submit" name="click" value="1">Click for Your Reason</button>
+    </form>
+
+    {% if show_reason %}
+        <div class="reason">{{ reason }}</div>
+    {% else %}
+        <div class="reason">Click the button to get your reason!</div>
+    {% endif %}
+
+    <div class="footer">Love, Jack ❤️</div>
+
+
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+            heart.innerText = '❤️';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
